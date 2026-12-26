@@ -1,0 +1,106 @@
+{
+  "id": "LLMQuotaMeter",
+  "meta": {
+    "name": "AI 多模型额度监控",
+    "version": "1.1",
+    "author": "SnowyyWind1998",
+    "description": "显示 Kimi、GLM、MiniMax、DeepSeek 和 WorkBuddy 额度；已用 60% 橙色、85% 红色。"
+  },
+  "execution": {
+    "type": "chain",
+    "interval": 15,
+    "min_interval": 5,
+    "steps": [
+      {
+        "id": "fetch_quota",
+        "url": "http://127.0.0.1:17863/quota",
+        "method": "GET",
+        "response_format": "json",
+        "extract": {
+          "kimi_code": "kimi_code",
+          "kimi_code_color": "kimi_code_color",
+          "kimi_work": "kimi_work",
+          "kimi_work_color": "kimi_work_color",
+          "glm_session": "glm_session",
+          "glm_session_color": "glm_session_color",
+          "glm_weekly": "glm",
+          "glm_weekly_color": "glm_color",
+          "minimax_session": "minimax_session",
+          "minimax_session_color": "minimax_session_color",
+          "minimax_weekly": "minimax",
+          "minimax_weekly_color": "minimax_color",
+          "deepseek": "deepseek",
+          "deepseek_color": "deepseek_color",
+          "workbuddy": "workbuddy",
+          "workbuddy_color": "workbuddy_color"
+        }
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "key": "kimi_code",
+      "label": "Kimi",
+      "short_label": "Kimi",
+      "format_val": "{{kimi_code ?? '--'}}",
+      "color": "{{kimi_code_color ?? '1'}}",
+      "unit": ""
+    },
+    {
+      "key": "kimi_work",
+      "label": "Kimi",
+      "short_label": "Kimi",
+      "format_val": "{{kimi_work ?? '--'}}",
+      "color": "{{kimi_work_color ?? '1'}}",
+      "unit": ""
+    },
+    {
+      "key": "glm_session",
+      "label": "GLM",
+      "short_label": "GLM",
+      "format_val": "{{glm_session ?? '--'}}",
+      "color": "{{glm_session_color ?? '1'}}",
+      "unit": ""
+    },
+    {
+      "key": "glm_weekly",
+      "label": "GLM",
+      "short_label": "GLM",
+      "format_val": "{{glm_weekly ?? '--'}}",
+      "color": "{{glm_weekly_color ?? '1'}}",
+      "unit": ""
+    },
+    {
+      "key": "minimax_session",
+      "label": "MM",
+      "short_label": "MM",
+      "format_val": "{{minimax_session ?? '--'}}",
+      "color": "{{minimax_session_color ?? '1'}}",
+      "unit": ""
+    },
+    {
+      "key": "minimax_weekly",
+      "label": "MM",
+      "short_label": "MM",
+      "format_val": "{{minimax_weekly ?? '--'}}",
+      "color": "{{minimax_weekly_color ?? '1'}}",
+      "unit": ""
+    },
+    {
+      "key": "deepseek",
+      "label": "DS",
+      "short_label": "DS",
+      "format_val": "{{deepseek ?? '--'}}",
+      "color": "{{deepseek_color ?? '0'}}",
+      "unit": ""
+    },
+    {
+      "key": "workbuddy",
+      "label": "WB",
+      "short_label": "WB",
+      "format_val": "{{workbuddy ?? '--'}}",
+      "color": "{{workbuddy_color ?? '0'}}",
+      "unit": ""
+    }
+  ]
+}
