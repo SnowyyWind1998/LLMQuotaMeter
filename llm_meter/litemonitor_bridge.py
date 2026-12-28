@@ -125,8 +125,8 @@ class LiteMonitorBridge:
         else:
             value = window.compact_value(mode)
         if result.stale:
-            color = '1'
-        elif result.status in ('unavailable', 'rate_limited'):
+            value += '·缓存'
+        if result.status in ('unavailable', 'rate_limited') and not result.stale:
             color = '1'
         elif provider_id in ('deepseek', 'workbuddy') and window.remaining is not None:
             color = '2' if window.remaining < 30 else ('1' if window.remaining < 100 else '0')

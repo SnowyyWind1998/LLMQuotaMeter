@@ -12,6 +12,7 @@ import time
 from .http_util import http_json, FetchError
 
 KIMI_CODE_CLIENT_ID = '17e5f671-d194-4dfb-9706-5516cb48c098'
+KIMI_DESKTOP_REFRESH_URL = 'https://auth.kimi.com/api/account.gateway.v1.AuthService/RefreshToken'
 JWT_RE = re.compile(rb'eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}')
 
 _cache = {}
@@ -178,6 +179,20 @@ def kimi_code_local_token():
     return {'token': new_at, 'source': '本机 Kimi Code 登录（已续期）'}
 
 
+def _refresh_kimi_desktop_access(refresh_token):
+    response = http_json(
+        'POST', KIMI_DESKTOP_REFRESH_URL,
+        headers={
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'Connect-Protocol-Version': '1',
+        },
+        body={'refreshToken': refresh_token},
+        timeout=12,
+    )
+    return response.get('accessToken') or response.get('access_token')
+
+
 def kimi_desktop_web_token(force=False):
     now = time.time()
     if not force:
@@ -193,6 +208,8 @@ def kimi_desktop_web_token(force=False):
     now = time.time()
     best = None
     best_exp = 0.0
+    refresh_best = None
+    refresh_best_exp = 0.0
     recent_expired = None
     recent_expired_exp = 0.0
     for root in roots:
@@ -217,6 +234,9 @@ def kimi_desktop_web_token(force=False):
                 iat = pl.get('iat') or 0
                 typ = str(pl.get('typ') or pl.get('token_type') or '').lower()
                 if typ == 'refresh' or (exp - iat) > 7200:
+                    if exp > now + 30 and exp > refresh_best_exp:
+                        refresh_best_exp = exp
+                        refresh_best = tok
                     continue
                 if exp <= now + 15:
                     # Keep recently expired access token as fallback for the brief
@@ -228,6 +248,11 @@ def kimi_desktop_web_token(force=False):
                 if exp > best_exp:
                     best_exp = exp
                     best = tok
+    if not best and refresh_best:
+        try:
+            best = _refresh_kimi_desktop_access(refresh_best)
+        except Exception:
+            best = None
     chosen = best or recent_expired
     with _cache_lock:
         _cache['kimi_web_local'] = (now, chosen)
