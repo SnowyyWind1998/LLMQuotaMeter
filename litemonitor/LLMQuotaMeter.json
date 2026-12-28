@@ -2,7 +2,7 @@
   "id": "LLMQuotaMeter",
   "meta": {
     "name": "AI 多模型额度监控",
-    "version": "1.1",
+    "version": "1.1.1",
     "author": "SnowyyWind1998",
     "description": "显示 Kimi、GLM、MiniMax、DeepSeek 和 WorkBuddy 额度；已用 60% 橙色、85% 红色。"
   },

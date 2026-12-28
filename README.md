@@ -38,7 +38,7 @@ Kimi Code / Kimi Work / GLM Coding Plan / MiniMax / DeepSeek / WorkBuddy
 
 ### 2. 下载并启动本地后端
 
-1. 到本仓库 [Releases](../../releases) 下载 `LLMQuotaMeter-v1.0.0-win64.zip`（或单独的 `LLMQuotaMeter.exe`），解压到一个固定目录（例如 `D:\Tools\LLMQuotaMeter\`）。
+1. 到本仓库 [Releases](../../releases) 下载 `LLMQuotaMeter-v1.0.1-win64.zip`（或单独的 `LLMQuotaMeter.exe`），解压到一个固定目录（例如 `D:\Tools\LLMQuotaMeter\`）。
 2. 运行 `LLMQuotaMeter.exe`。它会在后台运行，不会弹出主窗口；默认每 120 秒刷新一次额度。
 3. （可选）再次双击 `LLMQuotaMeter.exe` 可打开详情面板，在右上角进入「设置」填写未自动识别到的平台的 API Key，或开启开机自启动。
 
