@@ -1,6 +1,6 @@
 # LLMQuotaMeter — LiteMonitor AI 多模型额度监控插件
 
-![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-blue.svg)
+![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-blue.svg)
 ![Platform: Windows](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-blue.svg)
 
 在 [LiteMonitor](https://github.com/Diorser/LiteMonitor) 的任务栏 / 桌面面板上实时显示 **Kimi、GLM（智谱）、MiniMax、DeepSeek、WorkBuddy** 的 Coding Plan / 会员额度与账户余额。
@@ -111,4 +111,4 @@ llm_meter/
 ## 致谢与协议
 
 - 宿主软件：[Diorser/LiteMonitor](https://github.com/Diorser/LiteMonitor)（插件遵循其[插件开发规范](https://github.com/Diorser/LiteMonitor/blob/master/resources/plugins/PLUGIN_DEV_GUIDE.md)）。
-- 本项目采用 **MIT + No Capture License (`MITNC-1.1`)**（SPDX: `LicenseRef-MITNC-1.1`），完整条款见 [LICENSE](LICENSE)：授予 MIT 式使用权，但排除触发第 2 条限制行为的模型主体（`Excluded Party`）的使用与训练权利，再分发与衍生作品须保留该限制。普通个人与第三方开发者正常使用不受此限制。各平台接口与商标归各自服务商所有，额度数据仅供参考，请以官方控制台为准。
+- 本项目采用 **MIT + NO CLAUDE License (`MITNC-1.0`)**（SPDX: `LicenseRef-MITNC-1.0`），完整条款见 [LICENSE](LICENSE)（原始协议见 [the-shop/mitnc](https://github.com/the-shop/mitnc)）：授予 MIT 式使用权，但排除 Anthropic, PBC 及其关联方（`Excluded Party`）的使用与训练权利，再分发与衍生作品须保留该限制。普通个人与第三方开发者正常使用不受此限制。各平台接口与商标归各自服务商所有，额度数据仅供参考，请以官方控制台为准。
